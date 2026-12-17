@@ -1,0 +1,21 @@
+[package]
+name = "audiofeel_phaser"
+version = "0.1.0"
+edition = "2021"
+description = "AudioFeel Phaser: a multi-stage all-pass phaser (VST3, Windows)"
+# VST3 export goes through the GPLv3 vst3-sys bindings, so a distributed build must comply with GPLv3.
+license = "GPL-3.0-or-later"
+
+[workspace]
+members = ["xtask"]
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683", default-features = false, features = ["vst3", "assert_process_allocs"] }
+nih_plug_egui = { git = "https://github.com/robbert-vdh/nih-plug.git", rev = "de421011f41a6d10fc8c7a6084e4f4dee0143683" }
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
